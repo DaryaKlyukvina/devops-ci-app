@@ -1,0 +1,8 @@
+---
+app_image: "ghcr.io/daryaklyukvina/devops-ci-app"
+app_tag: "236874fa1931b0d2657abfa7eb4946c21ad8cd48"
+app_container_name: devops-ci-app
+app_host_port: 5000
+app_internal_port: 5000
+ansible_private_key_file: "{{ lookup('ansible.builtin.env', 'DEVOPS_VM_PRIVATE_KEY') | default('~/.ssh/devops_vm', true) }}"
+automation_public_key_file: "{{ lookup('ansible.builtin.env', 'DEVOPS_VM_PUBLIC_KEY') | default(lookup('ansible.builtin.env', 'HOME') + '/.ssh/devops_vm.pub', true) }}"
